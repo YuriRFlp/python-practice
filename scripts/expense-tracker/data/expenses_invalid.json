@@ -1,0 +1,7 @@
+[
+  {"date": "2026-12-01", "description": "Supermercado", "category": "food", "amount": 245.90},
+  {"date": "2026-12-03", "description": "Uber", "category": "transport"},
+  {"date": "2026-12-05", "description": "Aluguel", "category": "housing", "amount": "1850,00"},
+  {"date": "2026-12-08", "description": "Restaurante", "amount": 89.00},
+  {"date": "2026-12-10", "description": "Estorno da farmácia", "category": "health", "amount": -67.80}
+]
