@@ -6,17 +6,17 @@ DATA_DIR = Path(__file__).parent / "data"
 def parse_amount(value: object) -> float:
     if isinstance(value, int | float):
         return float(value)
-    
+
     if isinstance(value, str):
         text = value.strip()
         if "," in text:
             return float(text.replace(".", "").replace(",", "."))
-        
+
         if "." in text:
             raise ValueError(f"ambiguous amount format: {value!r}")
-        
+
         return float(text)
-    
+
     raise TypeError("amount is not a number")
 
 
@@ -77,7 +77,7 @@ def print_report(
     if not totals:
         print("No valid expenses to report.")
         return
-    
+
     total = sum(totals.values())
     width = max(len(category) for category in totals)
     lines = "\n".join(
