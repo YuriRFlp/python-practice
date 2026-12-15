@@ -1,0 +1,1 @@
+arquivo dentro de subpasta: o script deve ignorar pastas
