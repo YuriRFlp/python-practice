@@ -7,5 +7,6 @@
   "editor.suggestOnTriggerCharacters": false,
   "editor.parameterHints.enabled": false,
   "editor.inlineSuggest.enabled": false,
-  "editor.wordBasedSuggestions": "off"
+  "editor.wordBasedSuggestions": "off",
+  "python.analysis.autoImportCompletions": true
 }
