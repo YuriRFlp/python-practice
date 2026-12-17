@@ -2,6 +2,7 @@ import shutil
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from file_organizer_exceptions import SourceNotFoundError
 
 CATEGORIES_DEFAULT: dict[str, set[str]] = {
     "images": {".jpeg", ".jpg", ".png", ".webp", ".gif"},
@@ -40,6 +41,9 @@ class FileOrganizer:
 
     def plan(self) -> list[Copy]:
         copies: list[Copy] = []
+
+        if not self.source.exists():
+            raise SourceNotFoundError(self.source)
 
         source_pathfiles: list[Path] = [
             item for item in self.source.iterdir()
