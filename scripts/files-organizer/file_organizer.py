@@ -32,11 +32,11 @@ class FileOrganizer:
         self,
         source: Path,
         destination: Path,
-        categories: dict[str, set[str]] = CATEGORIES_DEFAULT
+        categories: dict[str, set[str]] | None = None
     ) -> None:
         self.source = source
         self.destination = destination
-        self.categories = categories
+        self.categories = categories or CATEGORIES_DEFAULT
 
 
     def plan(self) -> list[Copy]:
@@ -78,8 +78,8 @@ class FileOrganizer:
 
     def category_for(self, path: Path) -> str:
         for category, extensions in self.categories.items():
-          if path.suffix.lower() in extensions:
-              return category
+            if path.suffix.lower() in extensions:
+                return category
 
         return "others"
 
