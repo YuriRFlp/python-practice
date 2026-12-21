@@ -23,8 +23,12 @@ class Copy:
 
 @dataclass
 class Summary:
-    copied: int
+    copies: list[Copy]
     by_category: Counter[str]
+
+    @property
+    def copied(self) -> int:
+        return len(self.copies)
 
 
 class FileOrganizer:
@@ -71,7 +75,7 @@ class FileOrganizer:
             shutil.copy2(copy.source, copy.destination)
 
         return Summary(
-            copied=len(copies),
+            copies=copies,
             by_category=Counter(copy.category for copy in copies)
         )
 
