@@ -17,3 +17,5 @@ uv run scripts/<folder>/main.py
 | Folder | What it does | Concepts |
 |---|---|---|
 | `scripts/expense-tracker` | Reads expenses from a JSON file, validates them and prints a report with totals by category and the biggest expense | files, JSON, dicts, functions, type hints, data validation, error handling, f-string formatting |
+| `scripts/files-organizer` | Copies the files in `sandbox/` into category folders inside `production/` (images, documents, videos and so on), without overwriting files that have the same name | pathlib, shutil, classes, dataclasses, `Counter`, custom exceptions, type hints |
+| `scripts/github-report` | Fetches a user's public repositories from the GitHub API, keeps only selected fields and saves them to `reports/repos.json` | HTTP requests with `requests`, JSON, dict comprehensions, error handling, pathlib, type hints |
