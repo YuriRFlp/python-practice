@@ -1,16 +1,34 @@
 import argparse
-from pathlib import Path
 import sys
-from file_organizer import FileOrganizer, Summary, Copy
+from pathlib import Path
+
+from file_organizer import Copy, FileOrganizer, Summary
 from file_organizer_exceptions import OrganizerError
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
-    parser.add_argument("source", help="source path of the files to be copied", type=Path)
-    parser.add_argument("-d", "--dest", help="destination path where the files will be copied", type=Path, default=Path("production"))
-    parser.add_argument("--dry-run", help="describe what will be done, without creating any copy", action="store_true")
-    parser.add_argument("-v", "--verbose", help="prints each copy made, in addition to the summary of the action", action="store_true")
+    parser.add_argument(
+        "source", help="source path of the files to be copied", type=Path
+    )
+    parser.add_argument(
+        "-d",
+        "--dest",
+        help="destination path where the files will be copied",
+        type=Path,
+        default=Path("production"),
+    )
+    parser.add_argument(
+        "--dry-run",
+        help="describe what will be done, without creating any copy",
+        action="store_true",
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        help="prints each copy made, in addition to the summary of the action",
+        action="store_true",
+    )
     return parser
 
 
@@ -30,11 +48,9 @@ def verbose_log(summary: Summary, dest: Path) -> None:
     for copy in summary.copies:
         result.append(f"{copy.source} -> {copy.destination}")
 
-    result.extend([
-        f"Copied {summary.copied} files to {dest} directory",
-        "",
-        "By category:"
-    ])
+    result.extend(
+        [f"Copied {summary.copied} files to {dest} directory", "", "By category:"]
+    )
 
     for category, total in summary.by_category.most_common():
         result.append(f" - {category.title()}: {total} files")
@@ -43,11 +59,7 @@ def verbose_log(summary: Summary, dest: Path) -> None:
 
 
 def result_log(summary: Summary, dest: Path) -> None:
-    result = [
-        f"Copied {summary.copied} files to {dest} directory",
-        "",
-        "By category:"
-    ]
+    result = [f"Copied {summary.copied} files to {dest} directory", "", "By category:"]
     for category, total in summary.by_category.most_common():
         result.append(f" - {category.title()}: {total} files")
     print("\n".join(result))

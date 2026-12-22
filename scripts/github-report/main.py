@@ -40,7 +40,7 @@ REPO_DEFAULTS: dict[str, Any] = {
 
 
 def get_repositories() -> list[dict]:
-    params = {"per_page": 100, "sort": "updated"}
+    params: dict[str, str | int] = {"per_page": 100, "sort": "updated"}
 
     try:
         response = requests.get(GITHUB_URL, params, timeout=10)
@@ -52,7 +52,7 @@ def get_repositories() -> list[dict]:
     return repos
 
 
-def filter_fields(repos) -> list[dict]:
+def filter_fields(repos: list[dict]) -> list[dict]:
     if len(repos) == 0:
         return []
 

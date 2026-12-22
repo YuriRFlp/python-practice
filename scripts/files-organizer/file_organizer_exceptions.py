@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 class OrganizerError(Exception):
     """Base for all File Organizer errors."""
 

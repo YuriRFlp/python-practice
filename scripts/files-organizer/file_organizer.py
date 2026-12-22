@@ -2,6 +2,7 @@ import shutil
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+
 from file_organizer_exceptions import SourceNotFoundError
 
 CATEGORIES_DEFAULT: dict[str, set[str]] = {
